@@ -13,6 +13,10 @@ negative-keyword-suggestions.js  (weekly, automatic)        negative-keyword-app
                      (irrelevant = pre-ticked)
 ```
 
+![How it works](docs/how-it-works.png)
+
+The editable source is [docs/how-it-works.excalidraw](docs/how-it-works.excalidraw): open it at excalidraw.com.
+
 - The suggestions script **never changes your account**. It only reads data and writes to the Sheet.
 - Nothing is added to your account until you review the Sheet and run the apply script yourself.
 - The AI is optional. Without an API key you still get the full list, just without AI labels.
