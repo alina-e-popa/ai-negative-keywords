@@ -22,6 +22,8 @@
  * INSTALL
  *   Google Ads > Tools > Bulk actions > Scripts > + (same account as the suggestions script) >
  *   paste this file > set spreadsheetUrl below > Authorize > Preview > Run. Full guide: README.md
+ *
+ * MIT License — provided as-is, without warranty. You are responsible for every change to your account.
  */
 
 // =====================================================================================

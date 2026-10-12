@@ -16,6 +16,7 @@
  *   When the Sheet looks right, schedule it weekly (e.g. Mondays, 6am).
  *   Full guide: README.md
  *
+ * MIT License — provided as-is, without warranty. You are responsible for every change to your account.
  * Inspired by Nils Rooijmans' free "Negative Keyword Suggestions" script (https://nilsrooijmans.com).
  */
 

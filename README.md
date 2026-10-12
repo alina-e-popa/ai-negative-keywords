@@ -162,6 +162,16 @@ All Gemini-specific code is in one function, `askAi`, under the **AI PROVIDER: G
 
 Use `UrlFetchApp.fetch` with your provider's chat or completions endpoint and its JSON output mode. Nothing else in the script needs to change.
 
-## Credits
+## Disclaimer
+
+These scripts are provided as-is, without warranty of any kind, under the [MIT License](LICENSE).
+You use them at your own risk. You are responsible for every change made to your Google Ads accounts,
+for the negatives you approve, for your AI provider costs, and for the data you send to that provider.
+Test in Preview first and review every row before applying it.
+The authors and Ignite Marketing are not liable for lost traffic, lost revenue, costs or any other damage.
+
+## Credits and license
 
 Inspired by Nils Rooijmans' free [Negative Keyword Suggestions](https://nilsrooijmans.com) script.
+
+Released under the [MIT License](LICENSE).
