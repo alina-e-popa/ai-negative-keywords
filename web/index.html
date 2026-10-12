@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted Negative Keywords</title>
+<meta name="description" content="Two free Google Ads scripts and a Google Sheet: find search terms that waste budget, let Gemini label them, and approve every negative keyword yourself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ank">
+
+  <header class="ank-hero">
+    <p class="ank-eyebrow">MeasureU Brain Gainz &middot; Alina Popa</p>
+    <h1>AI-Assisted Negative Keywords</h1>
+    <p class="ank-promise">Less manual work, more control.</p>
+    <p class="ank-lead">Two free Google Ads scripts and a Google Sheet. The first script finds search terms that spend money without converting. Gemini labels each one as relevant, irrelevant or unclear. <strong>You decide</strong> what becomes a negative keyword, and only then does the second script add it.</p>
+    <p><a class="ank-button" href="https://github.com/alina-e-popa/ai-negative-keywords">Get the scripts on GitHub</a></p>
+    <p class="ank-hero-note">Free, MIT License. The README in the repo has the full setup guide.</p>
+  </header>
+
+  <main>
+
+    <section class="ank-section" id="how">
+      <div class="ank-section-head">
+        <span class="ank-num">01</span>
+        <h2>How it works</h2>
+      </div>
+      <p class="ank-intro">The whole workflow on one map. Steps 1 to 4 never touch your account. Only step 5 changes it, and only when you run it yourself.</p>
+
+      <figure class="ank-figure">
+        <img src="how-it-works.png" width="1465" height="948" loading="lazy" alt="Mind map. In the centre: AI-Assisted Negative Keywords. Branches: 1, find the waste with the weekly suggestions script; 2, the Google Sheet with the Search terms tab; 3, AI labels by Gemini: relevant, irrelevant (pre-ticked), unclear; 4, you review; 5, the apply script, manual only. Side branches: the four settings you fill in, safety rails, and costs and privacy.">
+        <figcaption>Drawn in Excalidraw. The editable file is in the repo, under <code>docs/</code>.</figcaption>
+      </figure>
+
+      <div class="ank-mechanism">
+        <p class="ank-mechanism-title">The workflow, in five lines</p>
+        <ul>
+          <li>The suggestions script finds <strong>search terms that cost money and don't convert</strong>.</li>
+          <li>It skips anything an existing negative <strong>already blocks</strong>.</li>
+          <li>Gemini labels each new term against <strong>your business description</strong>.</li>
+          <li>You review the Sheet and <strong>tick what to block</strong>.</li>
+          <li class="ank-mechanism-last">The apply script adds only the rows you ticked.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ank-section" id="sheet">
+      <div class="ank-section-head">
+        <span class="ank-num">02</span>
+        <h2>What you see in the Sheet</h2>
+        <span class="ank-tag">The human step</span>
+      </div>
+      <p class="ank-intro">This is the real column layout of the <code>Search terms</code> tab. The rows are an example for a fictional kitchen equipment supplier. Click the boxes in the Apply column: that is the whole review.</p>
+
+      <p class="ank-sheet-live" id="ank-sheet-live" aria-live="polite">2 rows ticked: the apply script would add 2 negative keywords.</p>
+      <div class="ank-sheet">
+        <div class="ank-sheet-scroll">
+          <table>
+            <thead>
+              <tr>
+                <td class="ank-rownum"></td>
+                <th scope="col">Apply</th>
+                <th scope="col">Level</th>
+                <th scope="col">Match type</th>
+                <th scope="col">Negative keyword</th>
+                <th scope="col">Status</th>
+                <th scope="col">AI intent</th>
+                <th scope="col">AI reason</th>
+                <th scope="col">Search term</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ank-rownum">2</td>
+                <td><button type="button" class="ank-tick" role="checkbox" aria-checked="true" aria-label="Apply: steel cabinet ebay"></button></td>
+                <td>ad group</td><td>EXACT</td><td>steel cabinet ebay</td><td></td>
+                <td class="ank-irrelevant">irrelevant</td><td>Marketplace, second-hand intent</td><td>steel cabinet ebay</td>
+              </tr>
+              <tr>
+                <td class="ank-rownum">3</td>
+                <td><button type="button" class="ank-tick" role="checkbox" aria-checked="true" aria-label="Apply: kitchen jobs london"></button></td>
+                <td>ad group</td><td>EXACT</td><td>kitchen jobs london</td><td></td>
+                <td class="ank-irrelevant">irrelevant</td><td>Job search, not a buyer</td><td>kitchen jobs london</td>
+              </tr>
+              <tr>
+                <td class="ank-rownum">4</td>
+                <td><button type="button" class="ank-tick" role="checkbox" aria-checked="false" aria-label="Apply: [competitor] oven"></button></td>
+                <td>ad group</td><td>EXACT</td><td>[competitor] oven</td><td></td>
+                <td class="ank-unclear">unclear</td><td>Competitor brand, policy not stated</td><td>[competitor] oven</td>
+              </tr>
+              <tr>
+                <td class="ank-rownum">5</td>
+                <td><button type="button" class="ank-tick" role="checkbox" aria-checked="false" aria-label="Apply: commercial combi oven"></button></td>
+                <td>campaign</td><td>EXACT</td><td>commercial combi oven</td><td></td>
+                <td class="ank-relevant">relevant</td><td>Professional equipment for restaurants</td><td>commercial combi oven</td>
+              </tr>
+              <tr>
+                <td class="ank-rownum">6</td>
+                <td><button type="button" class="ank-tick" role="checkbox" aria-checked="true" aria-label="Apply: free" data-applied="true" disabled></button></td>
+                <td>ad group</td><td>PHRASE</td><td>free</td><td>Applied 2026-10-12</td>
+                <td class="ank-irrelevant">irrelevant</td><td>Looking for free products</td><td>free kitchen equipment</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ank-sheet-tabs"><span class="ank-sheet-tab">Search terms</span></div>
+      </div>
+      <p class="ank-sheet-note">More columns follow to the right: Campaign &middot; Campaign type &middot; Ad group &middot; Impressions &middot; Clicks &middot; Cost &middot; Avg. CPC &middot; Conversions &middot; Cost / conv. &middot; First seen &middot; Last seen &middot; Campaign ID &middot; Ad group ID. Row 6 was already applied, so it is never touched again.</p>
+
+      <div class="ank-cards">
+        <article class="ank-card">
+          <h3>Columns you edit</h3>
+          <ul class="ank-plain">
+            <li><strong>Apply</strong>: tick to approve. Untick pre-ticked rows you disagree with.</li>
+            <li><strong>Level</strong>: <code>ad group</code>, <code>campaign</code>, <code>account</code> or <code>list:Exact list name</code>.</li>
+            <li><strong>Match type</strong>: <code>EXACT</code>, <code>PHRASE</code> or <code>BROAD</code>.</li>
+            <li><strong>Negative keyword</strong>: shorten it to block a whole theme, like <code>free</code> above.</li>
+            <li><strong>Status</strong>: write "keep: reason" and the row is never applied.</li>
+          </ul>
+        </article>
+        <article class="ank-card">
+          <h3>The three AI labels</h3>
+          <ul class="ank-plain">
+            <li><span class="ank-relevant">relevant</span>: could become a customer. Not ticked.</li>
+            <li><span class="ank-irrelevant">irrelevant</span>: clearly a different need. Pre-ticked, for you to check.</li>
+            <li><span class="ank-unclear">unclear</span>: ambiguous. Not ticked. Read these first.</li>
+          </ul>
+          <p>The AI judges meaning only, against the business description you write. It never adds anything to your account.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ank-section" id="setup">
+      <div class="ank-section-head">
+        <span class="ank-num">03</span>
+        <h2>Set it up</h2>
+        <span class="ank-tag">About 20 minutes</span>
+      </div>
+      <p class="ank-intro">You need edit access to one Google Ads account (not an MCC), a Google account for Sheets, and optionally a Gemini API key. No coding beyond filling in four settings.</p>
+
+      <ol class="ank-steps">
+        <li class="ank-step">
+          <div class="ank-step-body">
+            <span class="ank-step-title">Get a Gemini API key <span class="ank-time">2 min</span></span>
+            <p class="ank-step-text">At <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. For client accounts, turn on billing for the key's project: on the free tier, Google may use what you send to improve its products.</p>
+          </div>
+        </li>
+        <li class="ank-step">
+          <div class="ank-step-body">
+            <span class="ank-step-title">Create an empty Google Sheet <span class="ank-time">1 min</span></span>
+            <p class="ank-step-text">Open <a href="https://sheets.new">sheets.new</a> and copy the URL. The script builds the tab and the columns itself.</p>
+          </div>
+        </li>
+        <li class="ank-step">
+          <div class="ank-step-body">
+            <span class="ank-step-title">Install the suggestions script <span class="ank-time">10 min</span></span>
+            <p class="ank-step-text">Google Ads › Tools › Bulk actions › Scripts › +. Paste <code>negative-keyword-suggestions.js</code>, fill in the Sheet URL, the API key, your business description (use the builder below) and your email. Authorize, then click Preview.</p>
+          </div>
+        </li>
+        <li class="ank-step">
+          <div class="ank-step-body">
+            <span class="ank-step-title">Schedule it weekly <span class="ank-time">1 min</span></span>
+            <p class="ank-step-text">It only reads data and writes to the Sheet. You get an email when there are new terms to review, and nothing when there aren't.</p>
+          </div>
+        </li>
+        <li class="ank-step">
+          <div class="ank-step-body">
+            <span class="ank-step-title">Add the apply script, run it by hand <span class="ank-time">5 min</span></span>
+            <p class="ank-step-text">Paste <code>negative-keyword-apply.js</code> as a second script, with the same Sheet URL. After each review: Preview first, then Run. Never schedule it.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="ank-section" id="context">
+      <div class="ank-section-head">
+        <span class="ank-num">04</span>
+        <h2>Write your business context</h2>
+        <span class="ank-tag">The one thing you write</span>
+      </div>
+      <p class="ank-intro">The AI judges every search term against these few sentences, so they decide how good the labels are. The biggest gain comes from saying what you do <strong>not</strong> sell. Fill in the fields and paste the result into the CONFIG block: the quotes are handled for you.</p>
+
+      <form class="ank-builder" id="ank-builder" novalidate>
+        <div class="ank-field">
+          <label for="ank-sell">What you sell</label>
+          <input id="ank-sell" name="sell" type="text" value="professional kitchen equipment" autocomplete="off">
+        </div>
+        <div class="ank-field">
+          <label for="ank-who">To whom, and where</label>
+          <input id="ank-who" name="who" type="text" value="restaurants and hotels in the UK" autocomplete="off">
+        </div>
+        <div class="ank-field">
+          <label for="ank-not">What you don't sell</label>
+          <span>The most useful line. Products, audiences or intents people confuse with yours.</span>
+          <input id="ank-not" name="not" type="text" value="home appliances, spare parts or second-hand items" autocomplete="off">
+        </div>
+        <div class="ank-field">
+          <label for="ank-rules">Rules for edge cases</label>
+          <span>Competitors, other cities, free versions, DIY. Optional.</span>
+          <textarea id="ank-rules" name="rules">Competitor brand names: unclear.</textarea>
+        </div>
+
+        <div class="ank-output-head">
+          <span class="ank-output-label">Paste this into CONFIG</span>
+          <button type="button" class="ank-button ank-button-small" id="ank-copy">Copy</button>
+        </div>
+        <pre class="ank-output" id="ank-output"><span class="ank-output-key">businessContext:</span> 'We sell professional kitchen equipment to restaurants and hotels in the UK. We do not sell home appliances, spare parts or second-hand items. Competitor brand names: unclear.',</pre>
+        <p class="ank-copy-status" id="ank-copy-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="ank-section" id="safety">
+      <div class="ank-section-head">
+        <span class="ank-num">05</span>
+        <h2>Costs, privacy and limits</h2>
+      </div>
+      <p class="ank-intro">Read this before you run it on a client account.</p>
+
+      <div class="ank-cards ank-cards-two">
+        <article class="ank-card">
+          <h3>Cost</h3>
+          <p>Google Ads scripts are free. Gemini only sees terms that have no label yet, 100 per request. A typical weekly run is a few requests: cents with a lite model.</p>
+        </article>
+        <article class="ank-card">
+          <h3>Privacy</h3>
+          <p>Search terms, campaign names and your business description go to Google. On the free tier they may be used to improve Google's products; use a billing-enabled key for clients.</p>
+        </article>
+        <article class="ank-card">
+          <h3>The API key</h3>
+          <p>Anyone with access to the account's scripts can read it. Restrict it to the Generative Language API, set a budget alert, and never show it on screen.</p>
+        </article>
+        <article class="ank-card">
+          <h3>Limits</h3>
+          <p>The AI judges meaning, not margins or landing pages. Smart campaigns are not covered. This version runs in one account, not an MCC.</p>
+        </article>
+      </div>
+
+      <div class="ank-callout ank-callout-stop">
+        <p><strong>Never schedule the apply script.</strong> It is the only part that changes your account, so a person always pulls the trigger. It also checks the Sheet's columns first and applies nothing if they were changed.</p>
+      </div>
+    </section>
+
+    <section class="ank-section ank-faq" id="faq">
+      <div class="ank-section-head">
+        <span class="ank-num">06</span>
+        <h2>Questions</h2>
+      </div>
+      <div>
+        <details><summary>Does it work without an API key?</summary><p>Yes. You get the same list of wasted search terms, just without AI labels. Nothing is pre-ticked, so you tick everything yourself.</p></details>
+        <details><summary>Can the AI block good traffic?</summary><p>Not on its own. It only labels rows. A negative is added only when someone ticks the row and runs the apply script.</p></details>
+        <details><summary>Which conversions count?</summary><p>By default, the account's Conversions column. If that includes soft actions such as button clicks or YouTube subscribers, list your real conversions by name in <code>conversionActionNames</code>, otherwise wasted terms look like they converted.</p></details>
+        <details><summary>Does it cover Performance Max?</summary><p>Yes. PMax search terms are included, and the negative goes on the campaign. Smart campaigns are not covered.</p></details>
+        <details><summary>Why did I get no email this week?</summary><p>The email only goes out when there are new terms or an AI warning. No news means no email. The Sheet still updates.</p></details>
+        <details><summary>Can I use OpenAI or Claude instead of Gemini?</summary><p>Yes. All Gemini code sits in one function, <code>askAi</code>. Replace it with a call to another provider that returns the same answer format; nothing else changes.</p></details>
+        <details><summary>I get a SyntaxError when I click Preview.</summary><p>A quote or comma is missing in CONFIG. Every text value needs quotes and every line ends with a comma. An apostrophe inside your text breaks it, which is why the builder above escapes it for you.</p></details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ank-footer">
+    <p class="ank-footer-cta"><a class="ank-button" href="https://github.com/alina-e-popa/ai-negative-keywords">Get the scripts on GitHub</a></p>
+    <p class="ank-footer-note">Both scripts, the setup guide, a troubleshooting table and the mind map source are in the repo.</p>
+    <div class="ank-footer-band">
+      <p class="ank-footer-links"><a href="https://www.linkedin.com/in/alina-elvira-popa/">LinkedIn</a><span class="ank-sep" aria-hidden="true">/</span><a href="https://alinapopa.ro/">alinapopa.ro</a><span class="ank-sep" aria-hidden="true">/</span><a href="https://ignitemarketing.ro/">ignitemarketing.ro</a></p>
+      <p class="ank-footer-legal">Inspired by Nils Rooijmans' free Negative Keyword Suggestions script. Provided as-is under the MIT License, without warranty: you are responsible for every change made to your accounts.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
