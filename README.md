@@ -23,7 +23,7 @@ The editable source is [docs/how-it-works.excalidraw](docs/how-it-works.excalidr
 
 ## What you need
 
-- Edit access to a Google Ads account. Install the scripts **in the account itself**, not in a manager (MCC) account.
+- Edit access to a Google Ads account. Install the scripts **in the account itself**, not in a manager (MCC) account. See [Manager (MCC) version](#manager-mcc-version) below.
 - A Google account that can create a Google Sheet.
 - A Gemini API key. Optional, but it's the point of the workflow.
 - About 20 minutes.
@@ -155,6 +155,10 @@ You get an email only when there is something new to review: new terms, or an AI
 | `The "Search terms" tab has different columns` | The tab was edited, or comes from another version of the script | Restore the column headers, or rename the tab so the script creates a new one |
 | `ERROR: … no account-level negative keyword list` | The account has no account-level list | Create one in Google Ads, or use another Level |
 | No email | Nothing new this week, or `emailRecipients` is empty | See [Emails](#emails) |
+
+## Manager (MCC) version
+
+Managing many accounts? A manager-account version is available on request. One script in your MCC covers every client account: one Google Sheet with one tab per account, per-account settings and one weekly email. The Gemini API key is read from a file in Google Drive instead of the code. Ask me on [LinkedIn](https://www.linkedin.com/in/alina-elvira-popa/).
 
 ## Using another AI provider
 
