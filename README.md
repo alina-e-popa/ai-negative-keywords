@@ -156,7 +156,8 @@ You get an email only when there is something new to review: new terms, or an AI
 
 ## Manager (MCC) version
 
-Managing multiple Google Ads accounts? Get in touch⁠ if you’d like help setting this up for your agency.[Contact](https://alinapopa.ro/contact/).
+Managing multiple Google Ads accounts?<br>
+[Get in touch](https://alinapopa.ro/contact/?utm_source=github&utm_medium=referral&utm_campaign=ai-negative-keywords) if you’d like help setting this up for your agency.
 
 ## Using another AI provider
 
