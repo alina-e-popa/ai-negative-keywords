@@ -156,7 +156,7 @@ You get an email only when there is something new to review: new terms, or an AI
 
 ## Manager (MCC) version
 
-Managing many accounts? A manager-account version is available on request. One script in your MCC covers every client account: one Google Sheet with one tab per account, per-account settings and one weekly email. The Gemini API key is read from a file in Google Drive instead of the code. Ask me on [LinkedIn](https://www.linkedin.com/in/alina-elvira-popa/).
+Managing multiple Google Ads accounts? Get in touch⁠ if you’d like help setting this up for your agency.[Contact](https://alinapopa.ro/contact/).
 
 ## Using another AI provider
 
