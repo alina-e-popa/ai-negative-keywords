@@ -15,8 +15,6 @@ negative-keyword-suggestions.js  (weekly, automatic)        negative-keyword-app
 
 ![How it works](docs/how-it-works.png)
 
-The editable source is [docs/how-it-works.excalidraw](docs/how-it-works.excalidraw): open it at excalidraw.com.
-
 - The suggestions script **never changes your account**. It only reads data and writes to the Sheet.
 - Nothing is added to your account until you review the Sheet and run the apply script yourself.
 - The AI is optional. Without an API key you still get the full list, just without AI labels.
@@ -37,8 +35,8 @@ The editable source is [docs/how-it-works.excalidraw](docs/how-it-works.excalidr
 **For client accounts, turn on billing for the key's project.** On the free tier, Google may use what you send (search terms, campaign names, your business description) to improve its products. The paid tier doesn't do that and has higher rate limits. See [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
 
 **Protect the key.** Anyone who can open the account's scripts can read it.
-- In [Google Cloud › Credentials](https://console.cloud.google.com/apis/credentials), restrict the key to the **Generative Language API**.
-- Set a budget alert in Cloud Billing.
+- Create a key just for this script, so you can delete it without breaking anything else.
+- Set a monthly spend cap: [aistudio.google.com/spend](https://aistudio.google.com/spend) › **Monthly spend cap › Edit spend cap**. A few dollars a month is plenty. If someone copies the key, the cap limits what they can spend.
 - Never show the key on screen or in screenshots.
 
 ## Step 2: Create the Google Sheet
@@ -148,7 +146,7 @@ You get an email only when there is something new to review: new terms, or an AI
 | `Could not open the Google Sheet` | The Google account that authorized the script can't edit the Sheet | Share the Sheet with that account, or create it from that account |
 | `You added a Gemini API key but businessContext is empty` | Missing business description | Describe the business in `businessContext` |
 | `manager (MCC) account` | The script was installed in an MCC | Install it inside the Google Ads account |
-| `AI WARNING: Gemini rejected the API key` | Wrong, deleted or restricted key | Copy the key again from AI Studio; if you restricted it, allow the Generative Language API |
+| `AI WARNING: Gemini rejected the API key` | Wrong or deleted key | Copy the key again from AI Studio |
 | `AI WARNING: … rate limit or quota` | Free-tier limits | Wait for the next run, or enable billing |
 | `AI WARNING: Gemini does not know the model` | Model name changed or misspelled | Use a current model name from the [models page](https://ai.google.dev/gemini-api/docs/models) |
 | AI labels look wrong | `businessContext` too vague | Add what you **don't** sell and rules for edge cases; delete the wrongly labeled rows and run again |
